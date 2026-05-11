@@ -1,0 +1,266 @@
+:root {
+  --ink: #211827;
+  --paper: #fff8f3;
+  --rose: #d84f73;
+  --wine: #5b2347;
+  --gold: #d7a955;
+  --mint: #88cfc1;
+  --shadow: rgba(45, 24, 38, 0.2);
+  --soft: rgba(255, 255, 255, 0.74);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(216, 79, 115, 0.24), transparent 34rem),
+    radial-gradient(circle at bottom right, rgba(136, 207, 193, 0.26), transparent 30rem),
+    linear-gradient(135deg, #fff8f3 0%, #f9ecf3 48%, #eef8f6 100%);
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+#kissCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.generator {
+  width: min(100%, 720px);
+  border: 1px solid rgba(91, 35, 71, 0.14);
+  border-radius: 18px;
+  padding: clamp(24px, 6vw, 44px);
+  background: var(--soft);
+  box-shadow: 0 28px 80px var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--rose);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.35rem, 10vw, 5rem);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.message {
+  margin: 20px 0 28px;
+  color: #553c4c;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.music-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 28px;
+}
+
+.music-button {
+  min-height: 46px;
+  border-radius: 999px;
+  padding: 0 18px;
+  color: white;
+  background: linear-gradient(135deg, var(--wine), var(--rose));
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(91, 35, 71, 0.18);
+}
+
+.music-status {
+  color: #6c5965;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  color: var(--wine);
+  font-weight: 700;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(91, 35, 71, 0.18);
+  border-radius: 12px;
+  padding: 15px 16px;
+  color: var(--wine);
+  background: rgba(255, 255, 255, 0.82);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(216, 79, 115, 0.14);
+}
+
+.input-row button,
+.ghost {
+  min-height: 52px;
+  border-radius: 12px;
+  padding: 0 20px;
+  color: white;
+  background: var(--wine);
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.input-row button:hover,
+.ghost:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(91, 35, 71, 0.18);
+}
+
+.input-row button {
+  background: linear-gradient(135deg, var(--rose), var(--wine));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ghost {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--wine);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(91, 35, 71, 0.16);
+}
+
+.status {
+  min-height: 24px;
+  margin: 22px 0 12px;
+  color: #6c5965;
+  font-weight: 700;
+}
+
+.kiss-list {
+  display: grid;
+  gap: 10px;
+  max-height: min(42vh, 360px);
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.kiss-item {
+  margin: 0;
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(45, 24, 38, 0.08);
+  animation: rise 0.36s ease both;
+}
+
+.kiss-item strong {
+  color: var(--rose);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 14px;
+    place-items: start center;
+  }
+
+  .generator {
+    margin: 18px 0;
+    border-radius: 14px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row button,
+  .ghost {
+    width: 100%;
+  }
+
+  .music-panel {
+    display: grid;
+  }
+
+  .music-button {
+    width: 100%;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

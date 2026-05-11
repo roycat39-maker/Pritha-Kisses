@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiss Generator for Pritha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="kissCanvas" aria-hidden="true"></canvas>
+
+  <main class="app" aria-labelledby="pageTitle">
+    <section class="generator" aria-label="Kiss generator">
+      <p class="eyebrow">From Sayan</p>
+      <h1 id="pageTitle">Kiss Generator for Pritha</h1>
+      <p class="message">Sayan wants to give you kisses 😘😘😘</p>
+
+      <div class="music-panel">
+        <button class="music-button" id="musicToggle" type="button" hidden>Start Music</button>
+        <span class="music-status" id="musicStatus" aria-live="polite">Music starts automatically.</span>
+      </div>
+      <audio id="bgMusic" autoplay loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+      </audio>
+
+      <form class="controls" id="kissForm">
+        <label for="kissCount">How many kisses do you want?</label>
+        <div class="input-row">
+          <input id="kissCount" name="kissCount" type="number" min="1" max="500" value="10" inputmode="numeric">
+          <button type="submit">Send Kisses</button>
+        </div>
+      </form>
+
+      <div class="actions" aria-label="More actions">
+        <button class="ghost" id="oneMore" type="button">+1 Kiss</button>
+        <button class="ghost" id="clearKisses" type="button">Clear</button>
+      </div>
+
+      <p class="status" id="kissStatus" aria-live="polite">Waiting for your answer...</p>
+      <div class="kiss-list" id="kissList" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
